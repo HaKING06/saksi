@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün İncele | [MARKA]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #000000; color: white; }
+        .glass { background: rgba(20, 20, 20, 0.4); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        
+        /* Galeri için SCROLL BAR GİZLEME */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* PC İÇİN TIKLANABİLİR NOKTALAR */
+        .dot { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; }
+        .dot.active { background-color: white; width: 2rem; }
+        .dot:hover { background-color: rgba(255,255,255,0.8); }
+        
+        .color-circle { transition: transform 0.2s; border: 2px solid transparent; }
+        .color-circle.active { border-color: white; transform: scale(1.1); }
+    </style>
+</head>
+<body class="pt-32 px-6 flex flex-col min-h-screen">
+
+    <nav class="fixed top-0 w-full z-[100] px-4 md:px-6 py-6 transition-all duration-300">
+        <div class="max-w-7xl mx-auto glass rounded-2xl px-6 md:px-8 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter"><a href="index.html">[MARKA]</a></div>
+            <div class="hidden md:flex space-x-8 text-[11px] uppercase tracking-[0.2em] font-medium items-center">
+                <a href="index.html" class="hover:text-gray-400 transition">Anasayfa</a>
+                <a href="ürünler.html" class="hover:text-gray-400 transition">Koleksiyon</a>
+                <a href="index.html#contact" class="hover:text-gray-400 transition">İletişim</a>
+            </div>
+            <button onclick="history.back()" class="flex items-center gap-2 text-xs uppercase tracking-widest font-bold hover:text-gray-400 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Geri Dön
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto py-10 md:py-20 flex-grow w-full">
+        <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-start">
+            
+            <div class="relative w-full aspect-square md:aspect-[4/5] rounded-[3rem] overflow-hidden bg-[#0a0a0a] border border-white/5 shadow-2xl">
+                <div id="image-slider" class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar w-full h-full scroll-smooth">
+                    </div>
+                <div id="slider-dots" class="absolute bottom-8 left-0 right-0 flex justify-center gap-3 z-10">
+                    </div>
+            </div>
+            
+            <div class="flex flex-col justify-center md:sticky md:top-40">
+                <p id="detailCat" class="text-gray-500 uppercase tracking-[0.3em] mb-4 text-xs font-bold"></p>
+                <h1 id="detailName" class="text-5xl md:text-6xl font-bold tracking-tighter uppercase mb-4 leading-none"></h1>
+                <p id="detailPrice" class="text-3xl text-white mb-10 font-light"></p>
+                
+                <div class="mb-10" id="color-section">
+                    <h4 class="text-[10px] uppercase tracking-widest mb-4 text-gray-500">Renk Seçenekleri</h4>
+                    <div id="color-container" class="flex gap-4 items-center"></div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 mb-10 bg-[#0a0a0a] p-8 rounded-3xl border border-white/5">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-gray-500 mb-2">Çap / En</p>
+                        <p id="dimWidth" class="font-bold text-xl text-white">-</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-gray-500 mb-2">Yükseklik</p>
+                        <p id="dimHeight" class="font-bold text-xl text-white">-</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-gray-500 mb-2">Ağırlık</p>
+                        <p id="dimWeight" class="font-bold text-xl text-white">-</p>
+                    </div>
+                </div>
+
+                <div class="border-t border-white/10 pt-8 mb-10">
+                    <p id="detailDesc" class="text-gray-400 leading-relaxed text-sm font-light"></p>
+                </div>
+
+                <a id="waBtn" href="#" target="_blank" class="bg-white text-black text-center py-5 rounded-2xl font-bold uppercase tracking-widest hover:bg-gray-200 transition shadow-lg flex justify-center items-center gap-3">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+                    Siparişi Tamamla
+                </a>
+            </div>
+        </div>
+
+        <div class="mt-40 border-t border-white/5 pt-20" id="related-section">
+            <h3 class="text-3xl font-bold uppercase tracking-tighter mb-12">Serinin Diğer Parçaları</h3>
+            <div id="related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10"></div>
+        </div>
+    </main>
+
+    <footer class="py-10 border-t border-zinc-900 px-6 bg-[#000000] mt-auto">
+        <div class="max-w-7xl mx-auto text-center text-[10px] text-gray-600 uppercase tracking-widest">
+            <p>© 2026 [MARKA ADI]. DESIGNED BY HAKING</p>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            { 
+                id: 1, 
+                name: "TERRA BOWL", 
+                category: "beton", 
+                price: "₺1.200", 
+                images: ["img/download1.jpg", "img/download3.jpg"],
+                colors: [{name: "Koyu Antrasit", hex: "#222222"}, {name: "Kum", hex: "#d3c5b4"}],
+                dimensions: { width: "40 cm", height: "35 cm", weight: "12 kg" },
+                desc: "%100 el dökümü beton. Drenaj delikli ve dona dayanıklı dış mekan saksısı."
+            },
+            { 
+                id: 2, 
+                name: "ZEN OVAL", 
+                category: "seramik", 
+                price: "₺850", 
+                images: ["img/download0.jpg"],
+                colors: [{name: "Sırlı Beyaz", hex: "#f0f0f0"}],
+                dimensions: { width: "25 cm", height: "45 cm", weight: "4 kg" },
+                desc: "İç mekanlar için özel fırınlanmış seramik, su sızdırmaz yapı."
+            },
+            { 
+                id: 3, 
+                name: "OBSIDIAN TALL", 
+                category: "beton", 
+                price: "₺2.400", 
+                images: ["img/download2.jpg", "https://images.unsplash.com/photo-1459156212016-c812468e2115"],
+                colors: [{name: "Mat Siyah", hex: "#111111"}],
+                dimensions: { width: "50 cm", height: "80 cm", weight: "35 kg" },
+                desc: "Oteller ve geniş teraslar için anıtsal boyutta beton tasarım."
+            },
+                        { 
+                id: 5, 
+                name: "OBSIDIAN TALL", 
+                category: "beton", 
+                price: "₺2.400", 
+                images: ["https://images.unsplash.com/photo-1516515429572-1f9f67a39130", "https://images.unsplash.com/photo-1459156212016-c812468e2115"],
+                colors: [{name: "Mat Siyah", hex: "#111111"}],
+                dimensions: { width: "50 cm", height: "80 cm", weight: "35 kg" },
+                desc: "Oteller ve geniş teraslar için anıtsal boyutta beton tasarım."
+            },
+                        { 
+                id: 6, 
+                name: "OBSIDIAN TALL", 
+                category: "beton", 
+                price: "₺2.400", 
+                images: ["https://images.unsplash.com/photo-1516515429572-1f9f67a39130", "https://images.unsplash.com/photo-1459156212016-c812468e2115"],
+                colors: [{name: "Mat Siyah", hex: "#111111"}],
+                dimensions: { width: "50 cm", height: "80 cm", weight: "35 kg" },
+                desc: "Oteller ve geniş teraslar için anıtsal boyutta beton tasarım."
+            },
+                        { 
+                id: 7, 
+                name: "OBSIDIAN TALL", 
+                category: "beton", 
+                price: "₺2.400", 
+                images: ["https://images.unsplash.com/photo-1516515429572-1f9f67a39130", "https://images.unsplash.com/photo-1459156212016-c812468e2115"],
+                colors: [{name: "Mat Siyah", hex: "#111111"}],
+                dimensions: { width: "50 cm", height: "80 cm", weight: "35 kg" },
+                desc: "Oteller ve geniş teraslar için anıtsal boyutta beton tasarım."
+            },
+                        { 
+                id: 8, 
+                name: "OBSIDIAN TALL", 
+                category: "beton", 
+                price: "₺2.400", 
+                images: ["https://images.unsplash.com/photo-1516515429572-1f9f67a39130", "https://images.unsplash.com/photo-1459156212016-c812468e2115"],
+                colors: [{name: "Mat Siyah", hex: "#111111"}],
+                dimensions: { width: "50 cm", height: "80 cm", weight: "35 kg" },
+                desc: "Oteller ve geniş teraslar için anıtsal boyutta beton tasarım."
+            },
+            { 
+                id: 4, 
+                name: "NORDIC CUBE", 
+                category: "seramik", 
+                price: "₺1.100", 
+                images: ["https://images.unsplash.com/photo-1459156212016-c812468e2115"],
+                colors: [{name: "Pudra", hex: "#e2d4d0"}, {name: "Adaçayı", hex: "#9ca99f"}],
+                dimensions: { width: "30 cm", height: "30 cm", weight: "6 kg" },
+                desc: "Geometrik hatlara sahip, minimal İskandinav seramiği."
+            }
+        ];
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get('id'));
+        const product = products.find(p => p.id === productId);
+
+        if(!product) {
+            window.location.href = 'ürünler.html';
+        } else {
+            document.getElementById('detailName').innerText = product.name;
+            document.getElementById('detailCat').innerText = product.category + " Serisi";
+            document.getElementById('detailPrice').innerText = product.price;
+            document.getElementById('detailDesc').innerText = product.desc;
+            document.getElementById('dimWidth').innerText = product.dimensions.width;
+            document.getElementById('dimHeight').innerText = product.dimensions.height;
+            document.getElementById('dimWeight').innerText = product.dimensions.weight;
+            
+            const waMesaj = `Merhaba, ${product.name} (${product.price}) siparişi vermek istiyorum.`;
+            document.getElementById('waBtn').href = `https://wa.me/90XXXXXXXXXX?text=${encodeURIComponent(waMesaj)}`;
+
+            // 1. GALERİ (PC'DE TIKLANABİLİR ÇÖZÜMÜ)
+            const slider = document.getElementById('image-slider');
+            const dotsContainer = document.getElementById('slider-dots');
+            
+            product.images.forEach((imgSrc, index) => {
+                slider.innerHTML += `<img src="${imgSrc}" class="w-full h-full object-cover flex-shrink-0 snap-center">`;
+                
+                if(product.images.length > 1) {
+                    // DİKKAT: onclick="goToSlide(${index})" eklendi. Noktaya basınca fonksiyon çalışır.
+                    dotsContainer.innerHTML += `<div class="dot w-2 h-2 rounded-full bg-white/30 ${index === 0 ? 'active' : ''}" onclick="goToSlide(${index})"></div>`;
+                }
+            });
+
+            // Scroll yapıldığında noktaların rengini otomatik değiştir
+            if(product.images.length > 1) {
+                slider.addEventListener('scroll', () => {
+                    const scrollPosition = slider.scrollLeft;
+                    const imageWidth = slider.clientWidth;
+                    const activeIndex = Math.round(scrollPosition / imageWidth);
+                    
+                    const dots = document.querySelectorAll('.dot');
+                    dots.forEach((dot, index) => {
+                        dot.classList.toggle('active', index === activeIndex);
+                        dot.classList.toggle('bg-white/30', index !== activeIndex);
+                    });
+                });
+            }
+
+            // 2. RENKLER
+            const colorContainer = document.getElementById('color-container');
+            if(product.colors.length === 1) {
+                colorContainer.innerHTML = `<span class="text-xs font-bold text-white border border-white/20 px-5 py-2 rounded-full uppercase tracking-widest">${product.colors[0].name}</span>`;
+            } else {
+                product.colors.forEach((color, index) => {
+                    colorContainer.innerHTML += `
+                        <div title="${color.name}" 
+                             class="color-circle w-8 h-8 rounded-full cursor-pointer ${index === 0 ? 'active' : ''}" 
+                             style="background-color: ${color.hex};"
+                             onclick="selectColor(this)">
+                        </div>
+                    `;
+                });
+            }
+
+            // 3. BENZER ÜRÜNLER
+            const relatedProducts = products.filter(p => p.category === product.category && p.id !== product.id);
+            const relatedGrid = document.getElementById('related-grid');
+            
+            if(relatedProducts.length > 0) {
+                const displayRelated = relatedProducts.slice(0, 4);
+                displayRelated.forEach(p => {
+                    relatedGrid.innerHTML += `
+                        <div class="group cursor-pointer" onclick="window.location.href='ürün-detay.html?id=${p.id}'">
+                            <div class="aspect-[4/5] overflow-hidden rounded-[2rem] bg-[#111] mb-6">
+                                <img src="${p.images[0]}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition duration-700">
+                            </div>
+                            <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">${p.category}</p>
+                            <h4 class="font-bold text-lg uppercase tracking-tight">${p.name}</h4>
+                            <p class="text-white mt-1">${p.price}</p>
+                        </div>
+                    `;
+                });
+            } else {
+                document.getElementById('related-section').style.display = 'none';
+            }
+        }
+
+        // Noktaya (Dot) tıklayınca o resme kaydıran fonksiyon (PC İÇİN ÇÖZÜM)
+        function goToSlide(index) {
+            const slider = document.getElementById('image-slider');
+            const slideWidth = slider.clientWidth;
+            slider.scrollTo({
+                left: index * slideWidth,
+                behavior: 'smooth' // Yağ gibi kaysın
+            });
+        }
+
+        // Renk seçimi
+        function selectColor(element) {
+            document.querySelectorAll('.color-circle').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>

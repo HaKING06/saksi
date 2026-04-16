@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Müşteri Destek | [MARKA]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #050505; color: white; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        /* Sticky sidebar için ince ayar */
+        .sidebar-link.active { color: white; border-left-color: white; font-weight: bold; }
+    </style>
+</head>
+<body class="pt-32">
+
+    <nav class="fixed top-0 w-full z-[100] px-4 md:px-6 py-6">
+        <div class="max-w-7xl mx-auto glass rounded-2xl px-6 md:px-8 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter"><a href="index.html">[MARKA]</a></div>
+            <button onclick="history.back()" class="flex items-center gap-2 text-xs uppercase tracking-widest font-bold hover:text-gray-400 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                GERİ DÖN
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12 md:py-20 flex flex-col md:flex-row gap-16 items-start relative">
+        
+        <aside class="md:w-1/4 w-full md:sticky top-40">
+            <h1 class="text-4xl font-bold tracking-tighter uppercase mb-10">Destek<br>Merkezi</h1>
+            <nav class="flex flex-col space-y-2 border-l border-white/10 pl-4">
+                <a href="#sss" class="sidebar-link text-sm text-gray-500 py-2 border-l-2 border-transparent -ml-[17px] pl-4 hover:text-white transition">Sıkça Sorulan Sorular</a>
+                <a href="#kargo" class="sidebar-link text-sm text-gray-500 py-2 border-l-2 border-transparent -ml-[17px] pl-4 hover:text-white transition">Kargo ve Teslimat</a>
+                <a href="#iade" class="sidebar-link text-sm text-gray-500 py-2 border-l-2 border-transparent -ml-[17px] pl-4 hover:text-white transition">İade Politikası</a>
+                <a href="#bakim" class="sidebar-link text-sm text-gray-500 py-2 border-l-2 border-transparent -ml-[17px] pl-4 hover:text-white transition">Bakım Rehberi</a>
+            </nav>
+        </aside>
+
+        <div class="md:w-3/4 space-y-32 pb-32">
+            
+            <section id="sss" class="scroll-mt-40">
+                <h2 class="text-3xl font-bold tracking-tighter uppercase mb-8 border-b border-white/10 pb-4">Sıkça Sorulan Sorular</h2>
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">Özel ölçü siparişi verebilir miyim?</h3>
+                        <p class="text-gray-400 font-light leading-relaxed">Evet, mimari projeleriniz ve özel alanlarınız için atölyemizde istediğiniz boyut ve renkte üretim yapabiliyoruz. Lütfen iletişim kanallarımızdan bize ulaşın.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">Beton saksılar çok mu ağır?</h3>
+                        <p class="text-gray-400 font-light leading-relaxed">Ürünlerimizde özel bir hafifletilmiş beton karışımı kullanıyoruz. Standart betona göre %30 daha hafif ancak dış mekan koşullarına tamamen dayanıklıdır.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="kargo" class="scroll-mt-40">
+                <h2 class="text-3xl font-bold tracking-tighter uppercase mb-8 border-b border-white/10 pb-4">Kargo ve Teslimat</h2>
+                <div class="prose prose-invert prose-p:text-gray-400 prose-p:font-light prose-p:leading-relaxed">
+                    <p>Tüm siparişleriniz, darbelere karşı özel olarak tasarlanmış geri dönüştürülebilir strafor kutularda gönderilmektedir.</p>
+                    <ul class="list-disc pl-5 text-gray-400 space-y-2 mt-4 font-light">
+                        <li><strong>Standart Ürünler:</strong> Sipariş onayından itibaren 3-5 iş günü içinde kargoya verilir.</li>
+                        <li><strong>Özel Üretimler:</strong> Ürünlerin kürlenme (kuruma) süresine bağlı olarak 10-14 iş günü sürebilmektedir.</li>
+                        <li>İstanbul içi bazı teslimatlar kendi araçlarımızla yapılmaktadır.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="iade" class="scroll-mt-40">
+                <h2 class="text-3xl font-bold tracking-tighter uppercase mb-8 border-b border-white/10 pb-4">İade Politikası</h2>
+                <div class="prose prose-invert prose-p:text-gray-400 prose-p:font-light prose-p:leading-relaxed">
+                    <p>Memnuniyetiniz bizim için önceliktir. Standart ürünlerimizi teslim aldığınız tarihten itibaren 14 gün içerisinde, kullanılmamış ve orijinal ambalajında hasarsız olmak şartıyla iade edebilirsiniz.</p>
+                    <p class="mt-4 text-red-400/80 text-sm">Not: İsim yazdırılmış veya size özel ölçülerde üretilmiş "Kişiselleştirilmiş" ürünlerde, üretim hatası olmadığı sürece iade kabul edilmemektedir.</p>
+                </div>
+            </section>
+
+            <section id="bakim" class="scroll-mt-40">
+                <h2 class="text-3xl font-bold tracking-tighter uppercase mb-8 border-b border-white/10 pb-4">Bakım Rehberi</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="glass p-6 rounded-2xl">
+                        <h3 class="text-white font-bold mb-3 uppercase tracking-widest text-xs">Temizlik</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Kimyasal temizleyiciler kullanmaktan kaçının. Sadece nemli bir mikrofiber bez ile silmeniz, betonun doğal dokusunu koruması için yeterlidir.</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl">
+                        <h3 class="text-white font-bold mb-3 uppercase tracking-widest text-xs">Bitki Ekimi</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Saksılarımızın altında drenaj deliği bulunmaktadır. Toprak koymadan önce alt kısma bir miktar ponza taşı eklemeniz bitki köklerinin sağlığı için önerilir.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="py-10 border-t border-zinc-900 px-6 bg-[#030303] mt-auto">
+        <div class="max-w-7xl mx-auto text-center text-[10px] text-gray-600 uppercase tracking-widest">
+            <p>© 2026 [MARKA ADI]. DESIGNED BY HAKING</p>
+        </div>
+    </footer>
+
+    <script>
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.sidebar-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[MARKA] | Premium Saksı Tasarımları</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #000000; color: white; overflow-x: hidden; }
+        .glass { background: rgba(20, 20, 20, 0.4); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .text-gradient { background: linear-gradient(180deg, #ffffff 0%, #666666 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .break-words { word-wrap: break-word; overflow-wrap: break-word; }
+        
+        .scroll-indicator { animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full z-[100] px-4 md:px-6 py-4 md:py-6 transition-all duration-300">
+        <div class="max-w-7xl mx-auto glass rounded-2xl px-5 md:px-8 py-4 flex justify-between items-center">
+            <div class="text-xl md:text-2xl font-bold tracking-tighter relative z-[101]"><a href="index.html">[MARKA]</a></div>
+            
+            <div class="hidden md:flex space-x-12 text-[11px] uppercase tracking-[0.2em] font-medium items-center">
+                <a href="index.html" class="text-white border-b border-white pb-1">Anasayfa</a>
+                <a href="ürünler.html" class="hover:text-gray-400 transition">Koleksiyon</a>
+                <a href="index.html#about" class="hover:text-gray-400 transition">Atölye</a>
+                <a href="index.html#contact" class="hover:text-gray-400 transition">İletişim</a>
+            </div>
+            
+            <a href="https://wa.me/90XXXXXXXXXX" class="hidden md:block bg-white text-black px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest hover:invert transition">
+                Sipariş
+            </a>
+
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none relative z-[101]">
+                <svg class="w-6 h-6 transition-transform duration-300" id="hamburger-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 bg-black/95 backdrop-blur-xl z-[90] hidden flex-col items-center justify-center space-y-8 text-xl uppercase tracking-widest font-bold opacity-0 transition-opacity duration-300">
+        <a href="index.html" class="mobile-link hover:text-gray-400">Anasayfa</a>
+        <a href="ürünler.html" class="mobile-link hover:text-gray-400">Koleksiyon</a>
+        <a href="index.html#about" class="mobile-link hover:text-gray-400">Atölye</a>
+        <a href="index.html#contact" class="mobile-link hover:text-gray-400">İletişim</a>
+        <a href="https://wa.me/90XXXXXXXXXX" class="mobile-link bg-[#25D366] text-black px-8 py-3 rounded-full mt-4 text-sm">Sipariş Hattı</a>
+    </div>
+
+    <section class="h-[120vh] md:h-[150vh] relative">
+        <div class="sticky top-0 h-screen w-full flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+            <div id="hero-content" class="z-20 flex flex-col items-center w-full px-2">
+                <h1 class="text-6xl sm:text-7xl md:text-[9vw] font-bold leading-none tracking-tighter text-gradient uppercase break-words">[SLOGAN]</h1>
+                <p class="mt-6 md:mt-8 text-gray-400 tracking-[0.2em] md:tracking-[0.4em] uppercase text-[10px] md:text-sm font-light break-words">Mekanınıza Ruh Katan Detaylar</p>
+            </div>
+            
+            <div class="absolute bottom-10 z-20 flex flex-col items-center opacity-50 scroll-indicator">
+                <span class="text-[9px] uppercase tracking-widest mb-2">Keşfet</span>
+                <div class="w-[1px] h-8 md:h-12 bg-gradient-to-b from-white to-transparent"></div>
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1521503862198-2ae9a997bbc9" id="hero-img" class="absolute inset-0 w-full h-full object-cover opacity-40 brightness-50 z-10 scale-110">
+        </div>
+    </section>
+
+    <section id="showcase-section" class="py-24 md:py-40 px-6 bg-[#050505] overflow-hidden min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto w-full">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-16 md:mb-20 gap-6 text-center md:text-left">
+                <h2 class="text-4xl md:text-6xl font-bold tracking-tighter uppercase break-words">Öne Çıkanlar</h2>
+                <a href="ürünler.html" class="text-[10px] md:text-xs uppercase tracking-widest border-b border-white/20 pb-1 hover:border-white transition">Koleksiyonu İncele →</a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 overflow-visible py-10" id="anim-grid">
+                <div class="prod-left group cursor-pointer" onclick="window.location.href='ürün-detay.html?id=1'">
+                    <div class="aspect-[4/5] overflow-hidden rounded-[2rem] mb-6 bg-[#111]">
+                        <img src="img/download1.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Beton Serisi</p>
+                            <h3 class="font-bold text-lg md:text-xl uppercase tracking-tight">TERRA BOWL</h3>
+                        </div>
+                        <p class="font-light text-gray-300 text-sm md:text-base">₺1.200</p>
+                    </div>
+                </div>
+
+                <div class="prod-center group cursor-pointer" onclick="window.location.href='ürün-detay.html?id=2'">
+                    <div class="aspect-[4/5] overflow-hidden rounded-[2rem] mb-6 bg-[#111]">
+                        <img src="img/download0.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Seramik Serisi</p>
+                            <h3 class="font-bold text-lg md:text-xl uppercase tracking-tight">ZEN OVAL</h3>
+                        </div>
+                        <p class="font-light text-gray-300 text-sm md:text-base">₺850</p>
+                    </div>
+                </div>
+
+                <div class="prod-right group cursor-pointer" onclick="window.location.href='ürün-detay.html?id=3'">
+                    <div class="aspect-[4/5] overflow-hidden rounded-[2rem] mb-6 bg-[#111]">
+                        <img src="img/" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Beton Serisi</p>
+                            <h3 class="font-bold text-lg md:text-xl uppercase tracking-tight">OBSIDIAN TALL</h3>
+                        </div>
+                        <p class="font-light text-gray-300 text-sm md:text-base">₺2.400</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 md:py-40 px-6 bg-[#000000]">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+            <div class="rounded-[2rem] overflow-hidden h-[400px] md:h-[600px] border border-white/5 order-2 md:order-1">
+                <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261" class="w-full h-full object-cover grayscale opacity-80 hover:grayscale-0 transition duration-1000">
+            </div>
+            <div class="order-1 md:order-2 text-center md:text-left">
+                <span class="text-[10px] text-gray-500 tracking-[0.3em] uppercase block mb-4 md:mb-6">Manifesto</span>
+                <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tighter uppercase mb-6 md:mb-8 leading-tight break-words">El İşçiliğiyle<br>Şekillenen Doğa.</h2>
+                <p class="text-gray-400 leading-relaxed font-light mb-8 md:mb-10 text-sm md:text-lg">
+                    Her bir saksımız, İstanbul'daki atölyemizde ustalarımız tarafından tek tek dökülmekte ve elde zımparalanmaktadır. Fabrikasyon değil, mekanınıza karakter katacak eşsiz sanat eserleri üretiyoruz.
+                </p>
+                <a href="MüşteriDestek.html" class="border border-white/20 px-6 md:px-8 py-3 md:py-4 rounded-full text-[10px] md:text-xs uppercase tracking-widest font-bold hover:bg-white hover:text-black transition inline-block">Süreçlerimizi İnceleyin</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 md:py-40 px-4 md:px-6 bg-[#050505] border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 md:mb-24">
+                <span class="text-[10px] text-gray-500 tracking-[0.3em] uppercase block mb-4">Ziyaret Edin</span>
+                <h2 class="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tighter uppercase break-words">İletişim & Mağaza</h2>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-10 md:gap-20 items-stretch">
+                <div class="w-full h-[350px] md:h-[500px] rounded-[2rem] md:rounded-[3rem] overflow-hidden border border-white/10 grayscale hover:grayscale-0 transition duration-700 shadow-2xl relative group">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition duration-500 pointer-events-none z-10"></div>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3009.6865611636224!2d28.98801967664653!3d41.03212877134812!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab7650656bd63%3A0x8ca058b28c20b6c3!2zVGFrc2ltIE1leWRhbsLE!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="relative z-0"></iframe>
+                </div>
+                <div class="glass p-8 md:p-16 rounded-[2rem] md:rounded-[3rem] flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl md:text-3xl font-bold mb-8 md:mb-12 uppercase tracking-tighter flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-[#25D366] animate-pulse"></span> Merkez Atölye
+                        </h3>
+                        <div class="space-y-8 md:space-y-10 mb-10 md:mb-12">
+                            <div>
+                                <h4 class="text-[10px] uppercase tracking-widest text-gray-500 mb-2 md:mb-3">Açık Adres</h4>
+                                <p class="text-base md:text-xl text-white font-light leading-relaxed">[Taksim Meydanı, İstiklal Cad. No:1<br>Beyoğlu / İstanbul]</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 md:gap-6 border-t border-white/10 pt-6 md:pt-8">
+                                <div>
+                                    <h4 class="text-[10px] uppercase tracking-widest text-gray-500 mb-2">Hafta İçi & Cmt</h4>
+                                    <p class="text-sm md:text-lg text-white font-light">10:00 - 19:00</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-[10px] uppercase tracking-widest text-gray-500 mb-2">Pazar</h4>
+                                    <p class="text-sm md:text-lg text-red-400 font-light">Kapalı</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-4 mt-4 md:mt-8">
+                        <a href="https://wa.me/90XXXXXXXXXX" target="_blank" class="w-full bg-white text-black py-4 md:py-5 rounded-2xl flex items-center justify-center gap-3 text-xs md:text-sm font-bold uppercase tracking-widest hover:bg-gray-200 transition shadow-lg">
+                            <svg class="w-5 h-5 md:w-6 md:h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+                            WhatsApp Üzerinden Yazın
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-16 md:py-20 border-t border-white/5 px-6 bg-[#000000]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-10 md:gap-12 text-center sm:text-left">
+            <div class="md:col-span-4 sm:col-span-2">
+                <h3 class="text-2xl md:text-3xl font-bold mb-4 md:mb-6 tracking-tighter text-gradient">[MARKA LOGO]</h3>
+                <p class="text-gray-500 text-xs md:text-sm leading-relaxed mb-6 md:pr-4 mx-auto sm:mx-0 max-w-xs sm:max-w-none">[Doğanın ruhunu modern mimariyle buluşturan premium saksı çözümleri.]</p>
+            </div>
+            <div class="md:col-span-2 md:col-start-6">
+                <h4 class="text-[10px] font-bold uppercase tracking-widest text-white mb-4 md:mb-6">Keşfet</h4>
+                <ul class="space-y-3 md:space-y-4 text-xs md:text-sm text-gray-500 font-light">
+                    <li><a href="ürünler.html" class="hover:text-white transition">Tüm Koleksiyon</a></li>
+                    <li><a href="index.html#about" class="hover:text-white transition">Atölye Hikayesi</a></li>
+                </ul>
+            </div>
+            <div class="md:col-span-2">
+                <h4 class="text-[10px] font-bold uppercase tracking-widest text-white mb-4 md:mb-6">Destek Merkezi</h4>
+                <ul class="space-y-3 md:space-y-4 text-xs md:text-sm text-gray-500 font-light">
+                    <li><a href="MüşteriDestek.html#sss" class="hover:text-white transition">Sıkça Sorulan Sorular</a></li>
+                    <li><a href="MüşteriDestek.html#kargo" class="hover:text-white transition">Kargo ve İade</a></li>
+                    <li><a href="MüşteriDestek.html#bakim" class="hover:text-white transition">Bakım Rehberi</a></li>
+                </ul>
+            </div>
+            <div class="md:col-span-2">
+                <h4 class="text-[10px] font-bold uppercase tracking-widest text-white mb-4 md:mb-6">Sosyal Medya</h4>
+                <ul class="space-y-3 md:space-y-4 text-xs md:text-sm text-gray-500 font-light">
+                    <li><a href="#" class="hover:text-white transition">Instagram</a></li>
+                    <li><a href="#" class="hover:text-white transition">Pinterest</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-16 md:mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-[9px] md:text-[10px] text-gray-600 uppercase tracking-[0.2em] gap-4 text-center">
+            <p>© 2026 [MARKA ADI]. TÜM HAKLARI SAKLIDIR.</p>
+            <p class="font-bold text-gray-500">DESIGNED BY HAKING</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. MOBİL MENÜ MANTIĞI ---
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+                setTimeout(() => mobileMenu.classList.remove('opacity-0'), 10);
+                // Çarpı ikonuna dönüş
+                hamburgerIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+                document.body.style.overflow = 'hidden'; // Menü açıkken arkaplan kaymasın
+            } else {
+                mobileMenu.classList.add('opacity-0');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                }, 300);
+                // Hamburger ikonuna dönüş
+                hamburgerIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                document.body.style.overflow = '';
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+
+        // --- 2. GSAP ANİMASYONLARI ---
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // A) Hero Animasyonu
+        gsap.to("#hero-img", { scrollTrigger: { trigger: "section", start: "top top", end: "bottom top", scrub: true }, scale: 1, opacity: 0.8 });
+        gsap.to("#hero-content", { scrollTrigger: { trigger: "section", start: "top top", end: "40% top", scrub: true }, y: -100, opacity: 0 });
+        
+        // B) MÜKEMMEL ZAMANLANMIŞ VİTRİN ANİMASYONU (Timeline)
+        // Cep telefonlarında mesafeler daraldığı için değerleri optimize ettik
+        const isMobile = window.innerWidth < 768;
+        const xOffset = isMobile ? 100 : 200;
+        const yOffset = isMobile ? 100 : 200;
+
+        const tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: "#showcase-section",
+                start: "top 80%",  // Ekranın %80'ine geldiğinde başla
+                end: "bottom 20%", // Bölüm ekranın %20'sine çıkana kadar sürsün
+                scrub: 1.5         // 1.5 saniyelik pürüzsüz "yağ gibi" gecikme
+            }
+        });
+
+        // 1inci Aşama: Ekranın dışından içeri girmeleri
+        tl.fromTo(".prod-left", { x: -xOffset, opacity: 0 }, { x: 0, opacity: 1, duration: 1 }, 0)
+          .fromTo(".prod-center", { y: yOffset, opacity: 0 }, { y: 0, opacity: 1, duration: 1 }, 0)
+          .fromTo(".prod-right", { x: xOffset, opacity: 0 }, { x: 0, opacity: 1, duration: 1 }, 0)
+          
+        // 2nci Aşama: Ürünlerin ekranda bir süre izlenmesi (Hold - Bekleme süresi)
+          .to({}, { duration: 1.5 }) 
+
+        // 3üncü Aşama: Aşağı doğru inildikçe yukarı/sağa/sola dağılarak çıkmaları
+          .to(".prod-left", { x: -xOffset, y: -yOffset/2, opacity: 0, duration: 1 })
+          .to(".prod-center", { y: -yOffset*1.5, opacity: 0, duration: 1 }, "<") // "<" işareti aynı anda başla demek
+          .to(".prod-right", { x: xOffset, y: -yOffset/2, opacity: 0, duration: 1 }, "<");
+          
+    </script>
+</body>
+</html>
